@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Intelligent Document Processing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/frontend/styles.css?v=delete2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">⬡</div>
+      AI-Powered Intelligent Document Processing System
+    </div>
+    <div class="topbar-sep"></div>
+    <span class="topbar-tag">LIVE UI</span>
+
+    <div class="topbar-right">
+      <div class="status-dot"></div>
+      <span class="status-label">BACKEND LIVE</span>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">📂 Documents</div>
+
+      <input id="fileInput" type="file" accept=".pdf" hidden />
+
+      <div class="upload-zone" id="uploadZone">
+        <span class="upload-icon">⬆</span>
+        <div class="upload-text">Drop PDF here or browse</div>
+        <div class="upload-limit">PDF ONLY</div>
+        <div class="btn-browse">Browse files</div>
+      </div>
+
+      <button class="btn-clear" id="uploadBtn">Upload Selected PDF</button>
+      <div id="uploadStatus" class="backend-text" style="margin-top: 8px;"></div>
+    </div>
+
+    <div class="sidebar-section" style="flex:1; overflow-y:auto;">
+      <div class="sidebar-label">Loaded</div>
+      <div id="documentsList"></div>
+    </div>
+
+    <div class="backend-info">
+      <div class="backend-row">
+        <div class="backend-dot"></div>
+        <span class="backend-text">LOCAL BACKEND</span>
+      </div>
+      <a href="/docs" class="backend-url" target="_blank">Open API Docs</a>
+      <button class="btn-clear" id="clearChatBtn">✕ Clear Chat History</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="main-title">Document Chat</div>
+        <div class="main-subtitle" id="currentDocLabel">No document uploaded yet</div>
+      </div>
+      <div class="model-pill">
+        <div class="model-dot"></div>
+        local llama3 + rag
+      </div>
+    </div>
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glow">🔍</div>
+        <div class="empty-title">Ask anything about your document</div>
+        <div class="empty-desc">
+          Upload a PDF, then ask grounded questions with real citations.
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          class="chat-input"
+          id="chatInput"
+          placeholder="Ask a question about your document…"
+          rows="1"
+        ></textarea>
+        <div class="input-actions">
+          <button class="btn-send" id="sendBtn">↑</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="right-panel">
+    <div class="panel-tabs">
+      <div class="panel-tab active">Answer</div>
+      <div class="panel-tab">Sources</div>
+    </div>
+
+    <div class="panel-content">
+      <div class="answer-block">
+        <div class="answer-label">Latest Answer</div>
+        <div class="answer-text" id="answerText">No answer yet.</div>
+      </div>
+
+      <div class="answer-block">
+        <div class="answer-label">Sources</div>
+        <div id="sourcesContent" class="answer-text">No citations yet.</div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/frontend/app.js?v=delete2"></script>
+</body>
+</html>

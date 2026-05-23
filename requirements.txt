@@ -1,0 +1,8 @@
+fastapi==0.136.1
+langchain_core==1.4.0
+langchain_ollama==1.1.0
+langchain_text_splitters==1.1.2
+pydantic==2.13.4
+pydantic_settings==2.14.1
+pypdf==6.12.1
+uvicorn==0.47.0
